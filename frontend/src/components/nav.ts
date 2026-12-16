@@ -1,4 +1,4 @@
-import { Activity, AlertTriangle, FlaskConical, Gauge, Layers, LayoutDashboard, Plane, Ship, Waves } from "lucide-react";
+import { Box, Activity, AlertTriangle, FlaskConical, Gauge, Layers, LayoutDashboard, Plane, Ship, Waves } from "lucide-react";
 
 export interface NavPage {
   href: string;
@@ -19,6 +19,7 @@ export const PAGES: NavPage[] = [
   { href: "/drains", label: "Drains & STPs", icon: Waves, group: "Data components", component: "GIS" },
   { href: "/pollutants", label: "Emerging Pollutants", icon: FlaskConical, group: "Data components", component: "2.4" },
   { href: "/subsurface", label: "TEM & Groundwater", icon: Layers, group: "Data components", component: "2.1" },
+  { href: "/tem-3d", label: "3D TEM Visualization", icon: Box, group: "Data components", component: "2.1" },
   { href: "/surveys", label: "Drone & Bathymetry", icon: Plane, group: "Data components", component: "2.3" },
 ];
 
