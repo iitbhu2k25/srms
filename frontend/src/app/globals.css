@@ -39,6 +39,34 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .nav a:hover { background: rgba(255,255,255,0.06); color: #fff; }
 .nav a.active { background: rgba(34, 211, 238, 0.14); color: #fff; }
 .sidebar-foot { margin-top: auto; padding: 14px 18px; font-size: 11px; color: #5f8592; border-top: 1px solid rgba(255,255,255,0.08); }
+.content-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+@keyframes iotBannerPulse {
+  0%, 100% { background-color: #dc2626; box-shadow: 0 2px 14px rgba(220, 38, 38, 0.55); }
+  50% { background-color: #991b1b; box-shadow: 0 2px 6px rgba(153, 27, 27, 0.35); }
+}
+@keyframes iotBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+.iot-notice {
+  position: sticky; top: 0; z-index: 1100;
+  background-color: #dc2626; border-bottom: 3px solid #7f1d1d; color: #ffffff;
+  padding: 12px 24px; font-size: 16px; font-weight: 700; line-height: 1.4;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  text-align: center;
+  animation: iotBannerPulse 1.4s ease-in-out infinite;
+}
+.iot-notice-icon { color: #fef08a; flex-shrink: 0; animation: iotBlink 1s ease-in-out infinite; }
+.iot-notice-badge {
+  display: inline-block; background: #fef08a; color: #7f1d1d;
+  padding: 1px 8px; border-radius: 5px; font-size: 13px; font-weight: 800;
+  letter-spacing: 0.6px; vertical-align: middle; margin-right: 4px;
+  animation: iotBlink 1s ease-in-out infinite;
+}
+@media (max-width: 760px) { .iot-notice { font-size: 14px; padding: 10px 14px; } }
+@media (prefers-reduced-motion: reduce) {
+  .iot-notice, .iot-notice-icon, .iot-notice-badge { animation: none; }
+}
 .main { flex: 1; min-width: 0; padding: 22px 28px 40px; }
 
 /* ---------- page header ---------- */

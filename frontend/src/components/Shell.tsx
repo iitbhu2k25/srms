@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { Droplets } from "lucide-react";
+import { AlertTriangle, Droplets } from "lucide-react";
 import { NAV_GROUPS, PAGES } from "./nav";
 
 export default function Shell({ children }: { children: ReactNode }) {
@@ -30,7 +30,16 @@ export default function Shell({ children }: { children: ReactNode }) {
         </nav>
         <div className="sidebar-foot">SLCR · IIT (BHU) Varanasi<br />v0.2 · dummy data</div>
       </aside>
-      <main className="main">{children}</main>
+      <div className="content-col">
+        <div className="iot-notice" role="note">
+          <AlertTriangle size={22} className="iot-notice-icon" />
+          <span className="iot-notice-text">
+            <span className="iot-notice-badge">NOTICE</span>{" "}
+            All data shown are dummy data — there is no real-time IoT station. This website is for demonstration purposes to show how the data will be displayed in the future once IoT is integrated.
+          </span>
+        </div>
+        <main className="main">{children}</main>
+      </div>
     </div>
   );
 }
